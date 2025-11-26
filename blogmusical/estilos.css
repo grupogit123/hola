@@ -1,0 +1,293 @@
+/* ======== estilos.css (modo oscuro: negro + rojo) ======== */
+
+/* Estilos generales */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0d0d0d;
+    margin: 0;
+    padding: 0;
+    color: #eeeeee;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 10px auto;
+}
+
+/* Menú de navegación */
+nav {
+    background-color: #111;
+    padding: 12px 0;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0 20px;
+}
+
+nav ul li a {
+    color: #ff3b3b;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+nav ul li a:hover {
+    background-color: #ff3b3b;
+    color: black;
+}
+
+/* Encabezado */
+header {
+    background: #1a1a1a;
+    color: #ff3b3b;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.titulo-con-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Slider (carrusel por CSS) */
+.slider {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    margin: 20px 0;
+}
+
+.slider img {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    animation: cambio 12s infinite;
+    opacity: 0;
+}
+
+.slider img:nth-child(1) { animation-delay: 0s; }
+.slider img:nth-child(2) { animation-delay: 4s; }
+.slider img:nth-child(3) { animation-delay: 8s; }
+
+@keyframes cambio {
+    0% { opacity: 0; transform: scale(1); }
+    10% { opacity: 1; transform: scale(1.02); }
+    30% { opacity: 1; transform: scale(1.02); }
+    40% { opacity: 0; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+}
+
+/* Contenedor principal */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 90%;
+    margin: 25px auto;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+main, aside {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 8px;
+    color: #eeeeee;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.12);
+}
+
+main {
+    flex: 2 1 600px; /* crece, pero con base mínima */
+}
+
+aside {
+    flex: 1 1 250px;
+}
+
+/* Títulos y fechas */
+h3 {
+    color: #ff3b3b;
+    margin-top: 0;
+}
+
+.fecha {
+    color: #aaaaaa;
+    font-size: 0.95rem;
+}
+
+/* Botón enlazar al formulario (aside) */
+.boton-formulario {
+    display: inline-block;
+    background-color: #ff3b3b;
+    color: black;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.boton-formulario:hover {
+    background-color: #ff6666;
+}
+
+/* Sección artistas */
+.artistas {
+    margin-top: 30px;
+}
+
+.lista-artistas {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.artista {
+    text-align: center;
+    width: 120px;
+}
+
+.artista img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Formulario */
+.container-formulario {
+    width: 90%;
+    max-width: 400px;
+    background: #1a1a1a;
+    padding: 20px;
+    margin: 40px auto;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.18);
+}
+
+.form-grupo {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    color: #ff3b3b;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ff3b3b;
+    border-radius: 5px;
+    background-color: #0d0d0d;
+    color: white;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    box-shadow: 0 0 6px rgba(255, 59, 59, 0.25);
+}
+
+/* Botón enviar */
+.boton-enviar {
+    background-color: #ff3b3b;
+    color: black;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.boton-enviar:hover {
+    background-color: #ff6666;
+}
+
+/* Botón volver */
+.back-button {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.back-button a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #8b0000;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.back-button a:hover {
+    background-color: #b30000;
+}
+
+/* Pie de página */
+footer {
+    background-color: #111;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.redes {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+    align-items: center;
+}
+
+/* Responsive básico */
+@media (max-width: 800px) {
+    .container {
+        flex-direction: column;
+        width: 95%;
+    }
+
+    .titulo-con-logo {
+        gap: 10px;
+    }
+
+    .slider {
+        height: 180px;
+    }
+
+    .artista, .lista-artistas {
+        justify-content: center;
+    }
+}
